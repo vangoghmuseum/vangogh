@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Van Gogh Gram: Digital Art Archive & Data Visualization (반 고흐 데이터 시각화)</title>
+    
+    <meta name="title" content="Van Gogh Gram: Digital Art Archive & Data Visualization (반 고흐 데이터 시각화)">
+    <meta name="description" content="A curated digital journey through 50+ Van Gogh masterpieces. Explore color palettes, technical nuances, and psychological depth via data visualization. 데이터 시각화로 재해석한 반 고흐의 50여 걸작들. 붓터치 너머의 색채와 심리를 분석한 디지털 아카이브입니다.">
+    <meta name="keywords" content="Vincent van Gogh, Digital Museum, Art Data Visualization, Color Psychology, Art Archive, 반 고흐, 데이터 시각화, 디지털 뮤지엄, 색채 심리, 예술 분석">
+    <meta name="author" content="Nguyen Vu Quynh Nhu">
+    
+    <!-- Open Graph / Facebook / KakaoTalk / LinkedIn -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://vangoghmuseum.github.io/vangogh/">
+    <meta property="og:title" content="Van Gogh Gram: Beyond the Brushstrokes">
+    <meta property="og:description" content="A curated archive synthesizing context, meaning, and color palettes. 캔버스 너머, 화가의 심리와 내면의 이야기를 데이터의 시선으로 마주해보세요.">
+    <meta property="og:image" content="https://vangoghmuseum.github.io/vangogh/images/screenshot.jpg">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Van Gogh Gram: Beyond the Brushstrokes">
+    <meta name="twitter:description" content="A curated archive synthesizing context, meaning, and color palettes. 캔버스 너머, 화가의 심리와 내면의 이야기를 데이터의 시선으로 마주해보세요.">
+    <meta name="twitter:image" content="https://vangoghmuseum.github.io/vangogh/images/screenshot.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/sunflower.png">
+    <link rel="apple-touch-icon" href="images/sunflower.png">
+    
+    <link rel="preconnect" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" as="style">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <!-- Welcome Popup -->
+    <div id="welcome-popup" class="welcome-popup">
+        <div class="welcome-popup-content">
+            <h1 class="welcome-title-en">Welcome to Van Gogh Gram!</h1>
+            <p class="welcome-title-ko">반 고흐 그램에 오신 것을 환영합니다!</p>
+            
+            <p class="welcome-text-en">A curated archive synthesizing the context, meaning, and technical nuances of Van Gogh's work. Beyond the brushstrokes, we explore the color palettes and the profound psychological depth behind each masterpiece.</p>
+            <p class="welcome-text-ko">반 고흐의 걸작들에 담긴 배경과 의미, 기법과 색채를 섬세하게 분석한 작은 디지털 아카이브입니다. 캔버스 너머, 화가의 심리와 내면의 이야기를 데이터의 시선으로 마주해보세요.</p>
+            
+            <p class="welcome-text-en">A digital journey through 50+ masterpieces, visualized by data.</p>
+            <p class="welcome-text-ko">데이터 시각화로 재해석한 50여 점의 걸작들.</p>
+            
+            <p class="welcome-text-en">Click to explore. Drag to navigate. Hover to discover.</p>
+            <p class="welcome-text-ko">클릭, 드래그, 그리고 마우스를 올려 숨겨진 이야기를 발견하세요.</p>
+            
+            <p class="welcome-notice-en">Notice: Best viewed on Desktop</p>
+            <p class="welcome-notice-ko">PC에서 가장 잘 보입니다</p>
+            
+            <button id="welcome-popup-start-btn" class="welcome-popup-start-btn">Start</button>
+        </div>
+    </div>
+    
+    <!-- Audio Player -->
+    <audio id="background-music" loop autoplay>
+        <source src="Art_gallery_music_playlist.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- Music Toggle Switch -->
+    <div id="music-toggle-container">
+        <label class="music-toggle-switch">
+            <input type="checkbox" id="music-toggle" checked>
+            <span class="music-toggle-slider"></span>
+        </label>
+    </div>
+    
+    <!-- Language Toggle Switch (only visible on colorsstudio page) -->
+    <div id="language-toggle-container" class="language-toggle-container">
+        <label class="language-toggle-switch">
+            <input type="checkbox" id="language-toggle">
+            <span class="language-toggle-slider">
+                <span class="language-label language-label-ko">한</span>
+                <span class="language-label language-label-en">EN</span>
+            </span>
+        </label>
+    </div>
+    
+    <!-- Author Info (only visible on reception page) -->
+    <div id="author-info-container" class="author-info-container">
+        <div class="author-info">
+            <p class="author-line">Author: Nguyen Vu Quynh Nhu / Yumi Won</p>
+            <p class="author-line">Email: nv.quynhu26@gmail.com</p>
+            <p class="author-line">Instagram: nv.artista</p>
+        </div>
+    </div>
+    
+    <!-- Welcome Page -->
+    <div id="welcome-page" class="page active">
+        <div id="start-svg-container">
+            <object id="start-svg" data="images/Start.svg" type="image/svg+xml"></object>
+        </div>
+    </div>
+
+    <!-- Reception Page -->
+    <div id="reception-page" class="page">
+        <div id="reception-svg-container">
+            <object id="reception-svg" data="images/reception.svg" type="image/svg+xml"></object>
+        </div>
+    </div>
+
+    <!-- Mapofvangogh Page -->
+    <div id="mapofvangogh-page" class="page">
+        <div id="mapofvangogh-svg-container">
+            <object id="mapofvangogh-svg" data="images/Mapofvangogh.svg" type="image/svg+xml"></object>
+        </div>
+        <!-- Network graph will be created inside SVG Board group -->
+    </div>
+
+    <!-- Colorsstudio Page -->
+    <div id="colorsstudio-page" class="page">
+        <div class="colorsstudio-container">
+            <!-- Search Section -->
+            <div class="search-section">
+                <input type="text" id="search-name" placeholder="작품명으로 검색...">
+                <input type="text" id="search-color" placeholder="색상으로 검색...">
+                <select id="search-period">
+                    <option value="">전체 기간</option>
+                    <option value="네덜란드">네덜란드</option>
+                    <option value="파리">파리</option>
+                    <option value="남프랑스">남프랑스</option>
+                </select>
+                <button id="search-btn">검색</button>
+            </div>
+
+            <!-- Painting Info Section -->
+            <div class="painting-info-section">
+                <div id="painting-info">
+                    <div class="painting-info-left">
+                        <h2 id="painting-title"></h2>
+                        <p id="painting-stage"></p>
+                    </div>
+                    <div class="painting-info-right">
+                        <p id="painting-size"></p>
+                        <p id="painting-type"></p>
+                        <p id="painting-dominant-color"></p>
+                        <p id="painting-location"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Painting Display Section -->
+            <div class="painting-display-section">
+                <button class="nav-arrow left-arrow" id="prev-painting">←</button>
+                <div class="painting-container">
+                    <div class="painting-image-wrapper">
+                        <img id="painting-image" src="" alt="Van Gogh Painting">
+                    </div>
+                    <div class="painting-buttons">
+                        <button class="info-btn active" data-type="technique">기술</button>
+                        <button class="info-btn" data-type="meaning">의미</button>
+                        <button class="info-btn" data-type="psychology">심리 분석</button>
+                        <button class="info-btn" data-type="intention">의도 분석</button>
+                    </div>
+                    <div id="info-content-panel" class="info-content-panel">
+                        <h3 id="info-title"></h3>
+                        <p id="info-text"></p>
+                    </div>
+                </div>
+                <button class="nav-arrow right-arrow" id="next-painting">→</button>
+            </div>
+
+            <!-- Visualization Section -->
+            <div class="visualization-section">
+                <div class="viz-left">
+                    <h3>5가지 주요 색상</h3>
+                    <div id="donut-chart"></div>
+                    <div id="color-names"></div>
+                </div>
+                <div class="viz-center">
+                    <h3>색상표</h3>
+                    <div id="color-table"></div>
+                </div>
+                <div class="viz-right">
+                    <h3>심리 미터</h3>
+                    <div class="mood-bar-container">
+                        <div id="mood-bar-chart"></div>
+                        <div class="mood-score-display" id="mood-score-display"></div>
+                        <div class="mood-emoji-display" id="mood-emoji-display"></div>
+                        <div class="mood-expression-display" id="mood-expression-display"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Period Chart Section -->
+            <div class="period-chart-section">
+                <h3>시기별 작품 수</h3>
+                <div id="period-bar-chart"></div>
+            </div>
+
+            <!-- Color Meaning Analysis Section -->
+            <div class="color-meaning-section">
+                <h3>색상 의미 분석</h3>
+                <div id="color-meaning-content"></div>
+            </div>
+            
+            <!-- Exit Button -->
+            <div id="colorsstudio-exit-container">
+                <object id="colorsstudio-exit-svg" data="images/exit.svg" type="image/svg+xml"></object>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
